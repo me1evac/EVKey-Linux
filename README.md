@@ -1,5 +1,7 @@
 # EVKey Linux 
 
+<img width="1366" height="768" alt="screenshot" src="https://github.com/user-attachments/assets/668b9467-1a66-4fc9-a77b-a439119d1720" />
+
 **EVKey Linux** is a lightweight, native Wayland Vietnamese input method (IME) inspired by the popular **EVKey** for Windows. It brings fast Telex typing, custom text-expansion macros, and a clean graphical settings interface to modern Linux Wayland environments.
 
 ## Features
