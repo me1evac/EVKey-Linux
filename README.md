@@ -21,20 +21,19 @@
 
 ## Why EVKey Linux?
 
-Typing Vietnamese on modern Wayland compositors like **Hyprland** or **Sway** often means wrestling with heavy IME frameworks, broken environment variables (`GTK_IM_MODULE`, `QT_IM_MODULE`), and inconsistent behavior across Electron/Chromium apps.
+Typing Vietnamese on modern Wayland compositors like **Hyprland** or **Sway** often means wrestling with heavy IME frameworks, broken environment variables (`GTK_IM_MODULE`, `QT_IM_MODULE`), and inconsistent behavior across Electron/Chromium apps. Best suit for anyone who are already familiar with EVKey or Unikey on Window
 
 **EVKey Linux** takes a minimalist, native approach:
 * **Zero Framework Bloat:** Talks directly to your Wayland compositor via `zwp_input_method_manager_v2` and `zwp_virtual_keyboard_manager_v1`.
 * **Familiar Windows EVKey Workflow:** Same clean two-tab layout, hotkeys, and `evkmacro.txt` compatibility so you can migrate your existing setup in seconds.
 * **Lightweight & Fast:** Written in C/C++ with a hardware-accelerated **Dear ImGui** settings window and minimal background overhead.
 
-* **Does not rely on any input method framework
 
 ---
 
 ## Features
 
-- **Native Telex Engine:** Responsive Vietnamese character and tone mark composition.
+- **Native Telex/VNI Engine:** Responsive Vietnamese character and tone mark composition.
 - **Text-Expansion Macros:** Automatically expand short abbreviations into full phrases upon pressing `Space`, `Enter`, or punctuation. Fully compatible with Windows EVKey macro files.
 - **Minimalist Dear ImGui Interface:**
   - **`Điều khiển` (Controls):** Toggle Vietnamese/English mode, configure typing behavior, and set global hotkeys.
@@ -48,10 +47,10 @@ Typing Vietnamese on modern Wayland compositors like **Hyprland** or **Sway** of
 - **Wayland Compositor:** Must support `zwp_input_method_manager_v2` and `zwp_virtual_keyboard_manager_v1`.
   - **Verified on:** **Hyprland (v0.57+)**, Sway, and other `wlroots`-based compositors (tested on CachyOS / Arch Linux).
   - **Not supported:** GNOME Wayland (uses a proprietary input protocol) and X11 sessions.
-- **Single Active IME:** Wayland allows only **one** input method to bind to a seat at a time. Stop or disable `fcitx5` or `ibus` before launching EVKey.
+- **Single Active IME:** Wayland allows only **one** input method to bind to a seat at a time. Stop or disable `fcitx5` or `ibus` before launching EVKey. EVKey Linux is built on top a custom input engine, so it can conflict with other IME like `fcitx5` or `ibus` 
 
 > [!NOTE]
-> **Project Status:** This is an experimental, hobbyist project with an AI-assisted typing engine. While it runs smoothly as a daily driver on Hyprland/wlroots setups, you may encounter edge cases across different Wayland compositors or specific GUI toolkits. Bug reports and PRs are welcome!
+> **Project Status:** This is an experimental, hobbyist project with an AI-assisted typing engine (AI Slop). While it runs smoothly as a daily driver on Hyprland/wlroots setups, you may encounter edge cases across different Wayland compositors or specific GUI toolkits. Bug reports and PRs are welcome!
 
 ---
 
