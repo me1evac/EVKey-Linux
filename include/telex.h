@@ -16,8 +16,9 @@ MacroList read_macros(const std::string& path);
 bool write_macros(const std::string& path, const MacroList& macros);
 
 enum class ToneStyle { Modern, Old };
+enum class InputMethod { Telex, Vni };
 
-// Telex input engine. Feed it ASCII keystrokes; it maintains the composed
+// Telex/VNI input engine. Feed it ASCII keystrokes; it maintains the composed
 // Vietnamese word (preedit) until a boundary key commits it.
 class TelexEngine {
 public:
@@ -25,6 +26,8 @@ public:
 
     void set_tone_style(ToneStyle style) { style_ = style; }
     ToneStyle tone_style() const { return style_; }
+    void set_method(InputMethod method) { method_ = method; }
+    InputMethod method() const { return method_; }
     void set_macros_enabled(bool on) { macros_enabled_ = on; }
     bool macros_enabled() const { return macros_enabled_; }
 
@@ -66,6 +69,8 @@ private:
     };
 
     std::vector<Unit> parse(const std::string& raw) const;
+    std::vector<Unit> parse_vni(const std::string& raw) const;
+    bool spell_ok(const std::vector<Unit>& units) const;
     static std::string compose(const std::vector<Unit>& units);
     int tone_target(const std::vector<Unit>& units) const;
     static bool is_vowel(char32_t c);
@@ -77,6 +82,7 @@ private:
 
     std::string raw_;
     ToneStyle style_;
+    InputMethod method_ = InputMethod::Telex;
     bool macros_enabled_ = true;
     std::unordered_map<std::string, std::string> macros_;
 };

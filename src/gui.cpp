@@ -85,16 +85,34 @@ void control_tab(Shared& shared) {
     changed |= ImGui::Checkbox("Bật/Tắt tính năng gõ tắt", &cfg.macros_enabled);
 
     ImGui::Spacing();
-    ImGui::SeparatorText("Đặt dấu thanh");
-    if (ImGui::RadioButton("Kiểu mới: hòa, thúy",
-                           cfg.tone_style == ToneStyle::Modern)) {
-        cfg.tone_style = ToneStyle::Modern;
-        changed = true;
+    {
+        static const char* const kMethods[] = {"Telex", "VNI"};
+        const int current = cfg.method == InputMethod::Vni ? 1 : 0;
+        if (ImGui::BeginCombo("Kiểu gõ", kMethods[current])) {
+            for (int i = 0; i < 2; ++i) {
+                if (ImGui::Selectable(kMethods[i], i == current)) {
+                    cfg.method = i == 0 ? InputMethod::Telex : InputMethod::Vni;
+                    changed = true;
+                }
+                if (i == current) ImGui::SetItemDefaultFocus();
+            }
+            ImGui::EndCombo();
+        }
     }
-    ImGui::SameLine();
-    if (ImGui::RadioButton("Kiểu cũ: hoà, thuý", cfg.tone_style == ToneStyle::Old)) {
-        cfg.tone_style = ToneStyle::Old;
-        changed = true;
+
+    if (cfg.method == InputMethod::Telex) {
+        ImGui::Spacing();
+        ImGui::SeparatorText("Đặt dấu thanh");
+        if (ImGui::RadioButton("Kiểu mới: hòa, thúy",
+                               cfg.tone_style == ToneStyle::Modern)) {
+            cfg.tone_style = ToneStyle::Modern;
+            changed = true;
+        }
+        ImGui::SameLine();
+        if (ImGui::RadioButton("Kiểu cũ: hoà, thuý", cfg.tone_style == ToneStyle::Old)) {
+            cfg.tone_style = ToneStyle::Old;
+            changed = true;
+        }
     }
 
     ImGui::Spacing();

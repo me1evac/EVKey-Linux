@@ -11,6 +11,7 @@ struct Config {
     bool enabled = true;
     bool macros_enabled = true;
     ToneStyle tone_style = ToneStyle::Modern;
+    InputMethod method = InputMethod::Telex;
     std::string toggle_key = "ctrl+space";  // ctrl+space | alt+z | ctrl+shift | none
     std::string macro_file;                 // resolved at startup
 };

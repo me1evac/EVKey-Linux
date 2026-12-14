@@ -104,6 +104,7 @@ void Ime::sync_config() {
     {
         std::lock_guard<std::mutex> lock(shared_.mutex);
         engine_.set_tone_style(shared_.cfg.tone_style);
+        engine_.set_method(shared_.cfg.method);
         engine_.set_macros_enabled(shared_.cfg.macros_enabled);
         if (shared_.macros_dirty) {
             shared_.macros_dirty = false;
@@ -150,6 +151,7 @@ void Ime::run() {
     {
         std::lock_guard<std::mutex> lock(shared_.mutex);
         engine_.set_tone_style(shared_.cfg.tone_style);
+        engine_.set_method(shared_.cfg.method);
         engine_.set_macros_enabled(shared_.cfg.macros_enabled);
         engine_.load_macros(shared_.cfg.macro_file);
     }
@@ -472,6 +474,12 @@ void Ime::handle_key(uint32_t time, uint32_t key, uint32_t state) {
     const int n = xkb_state_key_get_utf8(xkb_state_, key + 8, buf, sizeof(buf) - 1);
 
     if (n == 1 && std::isalpha(static_cast<unsigned char>(buf[0]))) {
+        engine_.feed(static_cast<unsigned char>(buf[0]));
+        apply_preedit();
+        if (key < 256) consumed_press_[key] = true;
+        return;
+    }
+    if (n == 1 && engine_.method() == InputMethod::Vni && buf[0] >= '0' && buf[0] <= '9') {
         engine_.feed(static_cast<unsigned char>(buf[0]));
         apply_preedit();
         if (key < 256) consumed_press_[key] = true;

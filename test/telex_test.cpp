@@ -177,6 +177,51 @@ int main() {
         }
     }
 
+    // VNI (reference: EVKey with VNI selected and "Bật kiểm tra chính tả" on).
+    {
+        struct Case {
+            const char* keys;
+            const char* want;
+        };
+        static const Case cases[] = {
+            // Real words and tone placement (hoá/thuý-style, fixed for VNI).
+            {"vie6t1", "viết"}, {"tie6ng1", "tiếng"}, {"tieng61", "tiếng"},
+            {"ban6", "bân"}, {"ban8", "băn"}, {"hoan1", "hoán"}, {"hoa1", "hoá"},
+            {"hoa2", "hoà"}, {"thuy1", "thuý"}, {"quy1", "quý"}, {"quyt1", "quýt"},
+            {"quynh1", "quýnh"}, {"quyen1", "quyén"}, {"uoi1", "uói"},
+            {"uya1", "uýa"}, {"uou1", "uóu"}, {"ieu1", "iéu"}, {"ai1", "ái"},
+            {"ua1", "úa"}, {"uo1", "úo"},
+            {"hie6u3", "hiểu"}, {"ngu7o7i2", "người"}, {"nguye6n4", "nguyễn"},
+            {"thuye6t1", "thuyết"}, {"khue6ch1", "khuếch"},
+            // Modifiers.
+            {"d9", "đ"}, {"d9i", "đi"}, {"dd9", "dđ"}, {"d9d9", "đđ"},
+            {"ua7", "ưa"}, {"uu7", "ưu"}, {"u7u1", "ứu"}, {"oi7", "ơi"},
+            {"u7o", "ưo"}, {"u7on", "ươn"}, {"u7oi", "ươi"}, {"u7o1", "ứo"},
+            {"u7on1", "ướn"}, {"u7o7", "ươ"}, {"uo7", "ươ"}, {"uoi71", "ưới"},
+            {"giu7", "giư"}, {"giu74", "giữ"}, {"quo7", "quơ"}, {"quo71", "quớ"},
+            {"qo7", "qơ"}, {"o67", "ơ"}, {"o76", "ô"}, {"a68", "ă"},
+            // Cancels, tone replacement and the literal-digit latch.
+            {"a11", "a1"}, {"a12", "à"}, {"a1n1", "an1"}, {"a1n2", "àn"},
+            {"a1b1", "áb1"}, {"a1bc21", "ábc21"}, {"a1152", "a152"},
+            {"o77", "o7"}, {"uo77", "uo7"}, {"o7ng7", "ơng7"},
+            {"a66", "a6"}, {"d99", "d9"}, {"a10", "a"}, {"a1501", "á"},
+            {"a60", "â0"}, {"d90", "đ0"}, {"a01", "a01"}, {"a0a1", "a0a1"},
+            {"1a1", "1a1"},
+            // Spelling gate.
+            {"vni1", "vni1"}, {"bla1", "bla1"}, {"vna6", "vna6"},
+            {"test6", "test6"}, {"au7", "au7"}, {"ai6", "ai6"},
+            {"ao7", "ao7"}, {"oa7", "oa7"}, {"qua7", "qua7"},
+            {"a8ch1", "ăch1"}, {"o7ng1", "ơng1"}, {"a6i1", "âi1"},
+            {"dad9", "dad9"}, {"a9d", "a9d"},
+        };
+        TelexEngine e;
+        e.set_method(evkey::InputMethod::Vni);
+        for (const Case& tc : cases) {
+            e.reset();
+            expect(type(e, tc.keys), tc.want, tc.keys);
+        }
+    }
+
     if (failures) {
         std::printf("%d FAILURES\n", failures);
         return 1;

@@ -56,6 +56,7 @@ Config load_config() {
         if (key == "enabled") cfg.enabled = value == "1";
         else if (key == "macros") cfg.macros_enabled = value == "1";
         else if (key == "tone_style") cfg.tone_style = value == "old" ? ToneStyle::Old : ToneStyle::Modern;
+        else if (key == "method") cfg.method = value == "vni" ? InputMethod::Vni : InputMethod::Telex;
         else if (key == "toggle_key") cfg.toggle_key = value;
         else if (key == "macro_file" && !value.empty()) cfg.macro_file = value;
     }
@@ -71,6 +72,7 @@ void save_config(const Config& cfg) {
     file << "enabled=" << (cfg.enabled ? 1 : 0) << "\n";
     file << "macros=" << (cfg.macros_enabled ? 1 : 0) << "\n";
     file << "tone_style=" << (cfg.tone_style == ToneStyle::Old ? "old" : "modern") << "\n";
+    file << "method=" << (cfg.method == InputMethod::Vni ? "vni" : "telex") << "\n";
     file << "toggle_key=" << cfg.toggle_key << "\n";
     file << "macro_file=" << cfg.macro_file << "\n";
 }
