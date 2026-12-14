@@ -35,7 +35,7 @@ void set_tray_icon(bool vi) {
         path.resize(path.rfind('/'));
     }
 
-    path += "/assets/icons8-";
+    path += "/assets/ico-";
     path += vi ? 'v' : 'e';
     path += "-50.png";
 
