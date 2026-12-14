@@ -1,148 +1,99 @@
-# EVKey Linux 
+<div align="center">
 
-**EVKey Linux** is a lightweight, native Wayland Vietnamese input method (IME) inspired by the popular **EVKey** for Windows. It brings fast Telex typing, custom text-expansion macros, and a clean graphical settings interface to modern Linux Wayland environments.
+# EVKey Linux
+
+**A lightweight, native Wayland Vietnamese Input Method (IME) inspired by EVKey for Windows.**
+
+[![Platform](https://img.shields.io/badge/Platform-Linux%20(Wayland)-blue?style=flat-square&logo=linux&logoColor=white)](#system-requirements)
+[![Compositor](https://img.shields.io/badge/Tested%20On-Hyprland%20%7C%20Sway%20%7C%20wlroots-00ADD8?style=flat-square)](#system-requirements)
+[![UI](https://img.shields.io/badge/GUI-Dear%20ImGui-orange?style=flat-square)](#features)
+[![Language](https://img.shields.io/badge/Engine-C%2FC%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)](#building-from-source)
+
+*Fast Telex typing, Windows-compatible text macros, and a clean Dear ImGui interface — built directly on native Wayland protocols with zero `fcitx5` or `ibus` bloat.*
+
+<br>
+
+<img width="1366" height="768" alt="EVKey Linux Settings Interface" src="https://github.com/user-attachments/assets/668b9467-1a66-4fc9-a77b-a439119d1720" />
+
+</div>
+
+---
+
+## Why EVKey Linux?
+
+Typing Vietnamese on modern Wayland compositors like **Hyprland** or **Sway** often means wrestling with heavy IME frameworks, broken environment variables (`GTK_IM_MODULE`, `QT_IM_MODULE`), and inconsistent behavior across Electron/Chromium apps.
+
+**EVKey Linux** takes a minimalist, native approach:
+* **Zero Framework Bloat:** Talks directly to your Wayland compositor via `zwp_input_method_manager_v2` and `zwp_virtual_keyboard_manager_v1`.
+* **Familiar Windows EVKey Workflow:** Same clean two-tab layout, hotkeys, and `evkmacro.txt` compatibility so you can migrate your existing setup in seconds.
+* **Lightweight & Fast:** Written in C/C++ with a hardware-accelerated **Dear ImGui** settings window and minimal background overhead.
+
+* **Does not rely on any input method framework
+
+---
 
 ## Features
 
-* **Telex Typing Engine:** Fast, accurate Vietnamese character and tone mark composition.
+- **Native Telex Engine:** Responsive Vietnamese character and tone mark composition.
+- **Text-Expansion Macros:** Automatically expand short abbreviations into full phrases upon pressing `Space`, `Enter`, or punctuation. Fully compatible with Windows EVKey macro files.
+- **Minimalist Dear ImGui Interface:**
+  - **`Điều khiển` (Controls):** Toggle Vietnamese/English mode, configure typing behavior, and set global hotkeys.
+  - **`Phím tắt` (Shortcuts):** Create, edit, and manage text-expansion macros.
+- **System Tray Integration:** Quick status indicator and one-click access to settings from your bar/panel.
 
-* **Text-Expansion Macros:** Automatically expand short abbreviations into full phrases (compatible with Windows EVKey macro files).
-
-* **Graphical User Interface (GUI):** Built with Dear ImGui, featuring two intuitive tabs:
-
-  * **`Điều khiển` (Controls):** Manage general typing behavior and settings.
-
-  * **`Phím tắt` (Shortcuts):** Customize hotkeys and manage text macros.
-
-* **System Tray Integration:** Easily check status and access settings from your desktop panel.
+---
 
 ## System Requirements
 
-Before installing, ensure your system meets the following requirements:
+- **Wayland Compositor:** Must support `zwp_input_method_manager_v2` and `zwp_virtual_keyboard_manager_v1`.
+  - **Verified on:** **Hyprland (v0.57+)**, Sway, and other `wlroots`-based compositors (tested on CachyOS / Arch Linux).
+  - **Not supported:** GNOME Wayland (uses a proprietary input protocol) and X11 sessions.
+- **Single Active IME:** Wayland allows only **one** input method to bind to a seat at a time. Stop or disable `fcitx5` or `ibus` before launching EVKey.
 
-* **Display Server:** A Wayland compositor that supports the `zwp_input_method_manager_v2` and `zwp_virtual_keyboard_manager_v1` protocols.
+> [!NOTE]
+> **Project Status:** This is an experimental, hobbyist project with an AI-assisted typing engine. While it runs smoothly as a daily driver on Hyprland/wlroots setups, you may encounter edge cases across different Wayland compositors or specific GUI toolkits. Bug reports and PRs are welcome!
 
-  * *Verified working on:* **Hyprland (v0.57+)**, Sway, and other wlroots-based compositors. (CachyOS)
+---
 
-* **No Conflicting Input Methods:** Wayland only allows **one** input method to be active at a time. You must stop or disable other IMEs (like `fcitx5` or `ibus`) before running EVKey.
+## Building from Source
 
-## Step-by-Step Building Guide 
+### 1. Install Dependencies
 
-### Step 1: Install Required Dependencies
+<details open>
+<summary><b>Arch Linux / CachyOS / Manjaro</b></summary>
 
-Open your terminal and install the required build tools and libraries for your Linux distribution.
-
-#### For Arch Linux / Manjaro:
-
-```
+```bash
 sudo pacman -S --needed base-devel wayland wayland-protocols cairo pango libxkbcommon fontconfig glfw json-c mesa gtk3 libayatana-appindicator
 ```
+</details>
 
-#### For Ubuntu / Debian:
+<details>
+<summary><b>Ubuntu / Debian</b></summary>
 
-```
+```bash
 sudo apt update
 sudo apt install -y build-essential libwayland-dev wayland-protocols libcairo2-dev libpango1.0-dev libxkbcommon-dev libfontconfig1-dev libglfw3-dev libjson-c-dev libgl-dev libgtk-3-dev libayatana-appindicator3-dev
 ```
+</details>
 
-#### For Fedora:
+<details>
+<summary><b>Fedora</b></summary>
 
-```
+```bash
 sudo dnf install -y gcc-c++ make wayland-devel wayland-protocols-devel cairo-devel pango-devel libxkbcommon-devel fontconfig-devel glfw-devel json-c-devel mesa-libGL-devel gtk3-devel libayatana-appindicator-gtk3-devel
 ```
+</details>
 
-### Step 2: Download and Build the Project
+### 2. Clone & Compile
 
-1. **Clone the repository** (or navigate to your downloaded source folder):
-
-   ```
-   git clone https://github.com/me1evac/EVKey-Linux.git
-   cd evkey-linux
-   ```
-
-2. **Compile the application:**
-
-   ```
-   make
-   ```
-
-   *(Note: During the first build, `make` will automatically download Dear ImGui into the `third_party/` folder and generate the required Wayland protocol files.)*
-
-3. **(Optional for Developers) Run unit tests:**
-
-   ```
-   make test
-   ```
-
-### Step 3: Stop Conflicting Input Methods
-
-If you already have `fcitx5` or `ibus` running, EVKey will display a warning in its status line and retry connecting every 3 seconds.
-
-To temporarily stop `fcitx5`, run:
-
-```
-systemctl --user stop fcitx5
+```bash
+git clone [https://github.com/me1evac/EVKey-Linux.git](https://github.com/me1evac/EVKey-Linux.git)
+cd EVKey-Linux
+make
 ```
 
-*(Tip: For a permanent setup, remove `fcitx5` or `ibus` from your compositor's autostart configuration.)*
+> *First-time build note: `make` automatically fetches Dear ImGui into `third_party/` and generates the required Wayland protocol headers.*
 
-### Step 4: Launch EVKey
-
-Run the compiled binary directly from your terminal:
-
-```
-./evkey
-
-```
-
-Once launched, look for the EVKey icon in your system tray or open the settings window to configure your preferences. *(Tip: Add the full path of `./evkey` to your Wayland compositor's startup config—such as `exec-once = /path/to/evkey` in `hyprland.conf`—so it starts automatically when you log in.)*
-
-## How to Use (Shortcuts & Telex Guide)
-
-### Toggle Vietnamese / English Mode
-
-* **Default Hotkey:** `Ctrl + Space`
-
-* You can change this shortcut in the **`Điều khiển`** tab to `Alt + Z`, `Ctrl + Shift`, or disable it (`None`).
-
-## Configuration & Macros (For Advanced Users & Developers)
-
-EVKey stores its configuration files in your user config directory (`~/.config/evkey/`):
-
-* **Application Settings (`~/.config/evkey/config.ini`):** Automatically generated and updated whenever you make changes in the GUI.
-
-* **Text-Expansion Macros (`~/.config/evkey/evkmacro.txt`):**
-
-  * **Trigger:** Macros automatically expand when you press `Space`, `Enter`, or punctuation keys.
-
-  * **Format:** Uses the standard Windows EVKey format (`abbreviation||expanded text`), encoded in **UTF-8 with BOM**.
-
-  * **Custom Path Override:** If you want EVKey to prioritize an `evkmacro.txt` file located in the exact same folder as the `./evkey` executable, launch it with the `EVKEY_BIN_DIR` environment variable set:
-
-    ```
-    EVKEY_BIN_DIR=1 ./evkey
-    
-    ```
-
-## Troubleshooting
-
-* **EVKey isn't typing Vietnamese characters:**
-
-  * Check if another IME (`fcitx5`, `ibus`) is running in the background using `ps aux | grep -E "fcitx|ibus"`.
-
-  * Verify that your Wayland compositor supports `zwp_input_method_manager_v2` (for example, GNOME Wayland uses a different internal protocol and may not be supported).
-
-* **Macros from Windows EVKey show garbled text:**
-
-  * Ensure your `evkmacro.txt` file is saved with **UTF-8 with BOM** encoding.
-
-## Warning
-
-* **All the text engine is written by AI. This mean this project is an AI slop and can have various of issue on different enviroment (Such as GNOME).**
-
-## Credits & Disclaimer
-
-- Inspired by **EVKey** for Windows, created by [Lâm Quang Minh (lamquangminh)](https://github.com/lamquangminh).
-- This is an **independent, unofficial open-source reimplementation** built for Linux/Wayland and is not affiliated with or endorsed by the original author.
-- All trademarks and product names belong to their respective owners.
-
+*(Optional)* Run the unit test suite to verify the typing engine:
+```bash
+make test

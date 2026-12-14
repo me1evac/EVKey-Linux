@@ -1,11 +1,15 @@
 #include "tray.h"
 
+#include <sys/stat.h>
 #include <unistd.h>
 
-#include <climits>
 #include <cstdio>
+#include <cstdlib>
+#include <fstream>
 #include <mutex>
 #include <string>
+
+#include "icon_data.h"
 
 #include <gtk/gtk.h>
 #include <libayatana-appindicator/app-indicator.h>
@@ -21,26 +25,23 @@ bool g_syncing = false;  // ignore "toggled" while mirroring GUI state
 bool g_icon_vi = false;
 
 // EVKey's tray icon switches between an "E" and a "V" letter with the input
-// language; assets/icons8-{e,v}-50.png are the user-provided icons.
+// language. The PNGs are embedded (include/icon_data.h) so the executable runs
+// without an assets/ folder; AppIndicator takes an icon path, so write it out.
 void set_tray_icon(bool vi) {
     g_icon_vi = vi;
     if (!g_ind) return;
 
-    char exe[PATH_MAX];
-    const ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1);
-    std::string path;
-    if (n > 0) {
-        exe[n] = '\0';
-        path = exe;
-        path.resize(path.rfind('/'));
+    const char* rt = std::getenv("XDG_RUNTIME_DIR");
+    std::string dir = rt && *rt ? std::string(rt) + "/evkey" : config_dir();
+    mkdir(dir.c_str(), 0700);
+
+    std::string path = dir + (vi ? "/ico-v-50.png" : "/ico-e-50.png");
+    {
+        std::ofstream f(path, std::ios::binary | std::ios::trunc);
+        f.write(reinterpret_cast<const char*>(vi ? kIconV : kIconE),
+                vi ? kIconV_len : kIconE_len);
     }
-
-    path += "/assets/ico-";
-    path += vi ? 'v' : 'e';
-    path += "-50.png";
-
-    if (access(path.c_str(), R_OK) == 0)
-        app_indicator_set_icon_full(g_ind, path.c_str(), vi ? "Tiếng Việt" : "Tiếng Anh");
+    app_indicator_set_icon_full(g_ind, path.c_str(), vi ? "Tiếng Việt" : "Tiếng Anh");
 }
 
 void request_gui() {
